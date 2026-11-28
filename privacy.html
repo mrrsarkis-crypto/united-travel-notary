@@ -22,8 +22,8 @@
     <img src="/assets/logo-travel-notary.svg" alt="United Travel Notary" width="46" height="46">
     <span>United Travel <em>Notary</em></span>
   </a>
-  <button class="nav-toggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
-  <div class="cine-links">
+  <button type="button" class="nav-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span></span></button>
+  <div class="cine-links" id="site-nav">
     <a href="/services.html">Services</a>
     <a href="/pricing.html">Pricing</a>
     <a href="/about.html">About</a>
@@ -80,7 +80,15 @@
   </div>
   <div class="wrap"><p class="footer-legal">United Travel Notary is a California notary public service. A notary public is not an attorney and may not give legal advice.</p><p class="copy">© 2026 United Travel Notary. All rights reserved.</p></div>
 </footer>
-<script>(function(){var t=document.querySelector('.nav-toggle'),l=document.querySelector('.cine-links');if(t&&l)t.addEventListener('click',function(){l.classList.toggle('open')});})();</script>
+<script>(function(){
+  var toggle = document.querySelector('.nav-toggle');
+  var links = document.getElementById('site-nav');
+  if (!toggle || !links) return;
+  toggle.addEventListener('click', function(){
+    var expanded = links.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', String(expanded));
+  });
+})();</script>
 <style>
 .lang-dropdown{position:relative;z-index:60}
 .lang-btn{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);color:#fff;font-size:.85rem;font-weight:600;padding:12px 18px;min-height:44px;border-radius:999px;cursor:pointer;white-space:nowrap;font-family:inherit}

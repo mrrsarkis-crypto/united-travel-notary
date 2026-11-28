@@ -22,8 +22,8 @@
     <img src="https://unitedtraffictickets.com/assets/logo-defense.webp" alt="United Travel Notary shield logo" width="46" height="46">
     <span>United Travel <em>Notary</em></span>
   </a>
-  <button class="nav-toggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
-  <div class="cine-links">
+  <button type="button" class="nav-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span></span></button>
+  <div class="cine-links" id="site-nav">
     <a href="/services.html">Services</a>
     <a href="/pricing.html">Pricing</a>
     <a href="/about.html">About</a>
@@ -50,7 +50,7 @@
 <header class="page-hero">
   <div class="wrap">
     <h1>Notary <span class="gold">Services</span></h1>
-    <p>Every service performed at your location — home, office, hospital, or anywhere in Los Angeles County.</p>
+    <p>In-person appointments at homes, offices, hospitals, and other locations in Los Angeles County, California.</p>
   </div>
 </header>
 
@@ -62,7 +62,7 @@
       <div class="svc-card"><span class="svc-icon">🤚</span><h3>Jurats</h3><p>For affidavits, declarations, and sworn statements. We administer the oath, witness your signature, and certify that you swore to the document's truthfulness. $15 per signature.</p></div>
       <div class="svc-card"><span class="svc-icon">🗣️</span><h3>Oaths &amp; Affirmations</h3><p>Verbal oaths and affirmations administered for legal proceedings, applications, and official statements — at your location or ours.</p></div>
       <div class="svc-card"><span class="svc-icon">🏠</span><h3>Loan Signings</h3><p>Refinances, purchases, HELOCs, reverse mortgages, and seller packages. Full signing-agent handling: document review walkthrough, signatures, and same-day drop-off coordination.</p></div>
-      <div class="svc-card"><span class="svc-icon">🌐</span><h3>Apostille Assistance</h3><p>Documents destined for use abroad often need an apostille from the California Secretary of State. We prepare your documents correctly and guide the process.</p></div>
+      <div class="svc-card"><span class="svc-icon">🌐</span><h3>Apostille Assistance</h3><p>We can guide you through requesting a California Secretary of State apostille for a document you plan to use abroad. An apostille authenticates a public official’s signature. Check acceptance requirements with the receiving authority.</p></div>
       <div class="svc-card"><span class="svc-icon">🏥</span><h3>Hospital &amp; Nursing Home Visits</h3><p>Bedside notarizations for patients and residents. We coordinate with facility staff and family, and work patiently with signers of limited mobility.</p></div>
       <div class="svc-card"><span class="svc-icon">🌙</span><h3>After-Hours Service</h3><p>Evenings, weekends, and urgent same-day appointments. Documents don't keep office hours — neither do we. After-hours surcharge quoted upfront.</p></div>
       <div class="svc-card"><span class="svc-icon">📋</span><h3>Copy Certifications</h3><p>Certified copies of powers of attorney and other eligible documents, per California notary law.</p></div>
@@ -102,7 +102,7 @@
         <img src="https://unitedtraffictickets.com/assets/logo-defense.webp" alt="United Travel Notary" width="48" height="48">
         <span>United Travel <em>Notary</em></span>
       </a>
-      <p>Mobile notary public serving Los Angeles County. We travel to your home, office, hospital, or any location — by appointment, 7 days a week.</p>
+      <p>Mobile notary appointments at homes, offices, hospitals, and other locations in Los Angeles County, California. Available by appointment seven days a week.</p>
       <p>📞 <a href="tel:+14244506387">(424) 450-6387</a><br>✉️ <a href="mailto:notary@utt-d.com">notary@utt-d.com</a><br>📍 7120 Hayvenhurst Ave Ste 320, Van Nuys, CA 91406</p>
     </div>
     <div class="footer-col">
@@ -128,7 +128,15 @@
   </div>
 </footer>
 <script>
-(function(){var t=document.querySelector('.nav-toggle'),l=document.querySelector('.cine-links');if(t&&l)t.addEventListener('click',function(){l.classList.toggle('open')});})();
+(function(){
+  var toggle = document.querySelector('.nav-toggle');
+  var links = document.getElementById('site-nav');
+  if (!toggle || !links) return;
+  toggle.addEventListener('click', function(){
+    var expanded = links.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', String(expanded));
+  });
+})();
 </script>
 <style>
 .lang-dropdown{position:relative;z-index:60}

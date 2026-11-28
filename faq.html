@@ -19,7 +19,7 @@
 {"@type":"Question","name":"What do I need to bring to my notary appointment?","acceptedAnswer":{"@type":"Answer","text":"A valid, unexpired government-issued photo ID (driver's license, passport, or state ID) for each signer, and your unsigned documents. Do not sign beforehand — most notarizations require signing in the notary's presence."}},
 {"@type":"Question","name":"How long does a mobile notary appointment take?","acceptedAnswer":{"@type":"Answer","text":"Most appointments take 15–30 minutes depending on document and signer count. Loan signings typically run 30–45 minutes."}},
 {"@type":"Question","name":"How much does a mobile notary cost in California?","acceptedAnswer":{"@type":"Answer","text":"California law caps the fee at $15 per signature for acknowledgments and jurats. A travel fee applies for mobile visits and is always quoted upfront."}},
-{"@type":"Question","name":"What areas do you serve?","acceptedAnswer":{"@type":"Answer","text":"We are based in Van Nuys and serve Los Angeles County, including the San Fernando Valley, Burbank, Glendale, and West Hollywood. Farther travel is available by arrangement."}},
+{"@type":"Question","name":"What areas do you serve?","acceptedAnswer":{"@type":"Answer","text":"We book in-person appointments in Los Angeles County, California, including the San Fernando Valley, Burbank, Glendale, and West Hollywood. For other California locations, ask about availability before booking."}},
 {"@type":"Question","name":"Do you offer evening or weekend appointments?","acceptedAnswer":{"@type":"Answer","text":"Yes — appointments are available 7 days a week, including evenings, by arrangement. After-hours visits may include a surcharge quoted in advance."}},
 {"@type":"Question","name":"What payment methods do you accept?","acceptedAnswer":{"@type":"Answer","text":"Cash, major credit/debit cards, and electronic payment. Payment is due at the time of service."}}
 ]}
@@ -32,8 +32,8 @@
     <img src="/assets/logo-travel-notary.svg" alt="United Travel Notary" width="46" height="46">
     <span>United Travel <em>Notary</em></span>
   </a>
-  <button class="nav-toggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
-  <div class="cine-links">
+  <button type="button" class="nav-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span></span></button>
+  <div class="cine-links" id="site-nav">
     <a href="/services.html">Services</a>
     <a href="/pricing.html">Pricing</a>
     <a href="/about.html">About</a>
@@ -72,12 +72,13 @@
       <details><summary>What if my ID is expired?</summary><p>California law requires current, unexpired ID (with limited exceptions for certain IDs expired less than 5 years with proper documentation). If your ID is expired, call us first at <a href="tel:+14244506387">(424) 450-6387</a> — we can discuss whether credible witnesses or other options apply.</p></details>
       <details><summary>How long does an appointment take?</summary><p>Most appointments take 15–30 minutes depending on the number of documents and signers. Loan signings typically run 30–45 minutes.</p></details>
       <details><summary>How much will it cost?</summary><p>California caps notary fees at <strong>$15 per signature</strong> for acknowledgments and jurats. A travel fee applies for mobile visits and is always quoted upfront based on distance — you'll know your total before we arrive.</p></details>
-      <details><summary>What areas do you serve?</summary><p>We're based in Van Nuys and serve Los Angeles County — the San Fernando Valley, Burbank, Glendale, West Hollywood, and surrounding areas. Need us farther out? Ask — we travel by arrangement.</p></details>
+      <details><summary>What areas do you serve?</summary><p>We book in-person appointments in Los Angeles County, California, including the San Fernando Valley, Burbank, Glendale, and West Hollywood. For other California locations, ask about availability before booking.</p></details>
+      <details><summary>Where can a California notary perform a notarization?</summary><p>A California commission authorizes notarial acts within California. United Travel Notary performs notarizations in person. Our regular appointment area is Los Angeles County. <a href="https://www.sos.ca.gov/notary/faqs">California Secretary of State notary guidance</a></p></details>
       <details><summary>Do you offer evenings or weekends?</summary><p>Yes. Appointments are available 7 days a week, including evenings, by arrangement. After-hours visits may include a surcharge, always quoted in advance.</p></details>
       <details><summary>Can you notarize at a hospital or nursing home?</summary><p>Yes — bedside notarizations are one of our specialties. We'll coordinate with facility staff and family. The signer must be alert and able to communicate consent.</p></details>
       <details><summary>What payment methods do you accept?</summary><p>Cash, major credit/debit cards, and electronic payment. Payment is due at the time of service.</p></details>
       <details><summary>Can a notary give me legal advice?</summary><p>No. A California notary public is not an attorney and may not give legal advice, explain what your documents mean, or choose which notarial act you need beyond the certificate wording. For legal questions, consult a licensed attorney.</p></details>
-      <details><summary>What is an apostille, and can you help?</summary><p>An apostille is a state-issued authentication that makes a California document valid in another country. We prepare your documents correctly for the process and guide you through the Secretary of State submission.</p></details>
+      <details><summary>What is an apostille, and can you help?</summary><p>An apostille authenticates a public official’s signature on a document intended for use abroad. Check document acceptance with the receiving authority. We can guide you through requesting an apostille from the California Secretary of State. <a href="https://www.sos.ca.gov/notary/apostille-faqs">California apostille guidance</a></p></details>
     </div>
     <p style="text-align:center;margin-top:40px">
       <a href="/contact.html" class="btn-cine-primary" style="font-size:1rem;padding:15px 32px">📅 Book Your Appointment</a>
@@ -93,7 +94,7 @@
         <img src="/assets/logo-travel-notary.svg" alt="United Travel Notary" width="48" height="48">
         <span>United Travel <em>Notary</em></span>
       </a>
-      <p>Mobile notary public serving Los Angeles County. We travel to your home, office, hospital, or any location — by appointment, 7 days a week.</p>
+      <p>Mobile notary appointments at homes, offices, hospitals, and other locations in Los Angeles County, California. Available by appointment seven days a week.</p>
       <p>📞 <a href="tel:+14244506387">(424) 450-6387</a><br>✉️ <a href="mailto:unitedtravelnotary@gmail.com">unitedtravelnotary@gmail.com</a><br>📍 7120 Hayvenhurst Ave Ste 320, Van Nuys, CA 91406</p>
     </div>
     <div class="footer-col">
@@ -119,7 +120,15 @@
   </div>
 </footer>
 <script>
-(function(){var t=document.querySelector('.nav-toggle'),l=document.querySelector('.cine-links');if(t&&l)t.addEventListener('click',function(){l.classList.toggle('open')});})();
+(function(){
+  var toggle = document.querySelector('.nav-toggle');
+  var links = document.getElementById('site-nav');
+  if (!toggle || !links) return;
+  toggle.addEventListener('click', function(){
+    var expanded = links.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', String(expanded));
+  });
+})();
 </script>
 <style>
 .lang-dropdown{position:relative;z-index:60}

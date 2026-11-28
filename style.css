@@ -28,16 +28,14 @@ a{color:inherit}
 .cine-cta{background:linear-gradient(135deg,var(--gold-l),var(--gold));color:#0b1930!important;font-weight:800;padding:11px 22px;border-radius:999px;text-decoration:none;box-shadow:0 6px 24px rgba(242,168,0,.35);white-space:nowrap}
 .cine-cta:hover{transform:translateY(-1px)}
 .nav-toggle{display:none;background:none;border:1px solid rgba(255,255,255,.25);border-radius:10px;padding:10px 12px;cursor:pointer}
+.nav-toggle:focus-visible,.cine-links a:focus-visible{outline:2px solid var(--gold-l);outline-offset:3px}
 .nav-toggle span{display:block;width:22px;height:2px;background:#fff;margin:5px 0;border-radius:2px}
 
 /* ---------- HERO ---------- */
 .cine-hero{position:relative;min-height:92vh;min-height:92svh;display:flex;flex-direction:column;overflow:hidden;background:var(--navy)}
-.cine-bg{position:absolute;inset:0;background:url(/assets/notary-hero.webp) center/cover no-repeat;animation:kenburns 26s ease-in-out infinite alternate}
-@keyframes kenburns{from{transform:scale(1)}to{transform:scale(1.12)}}
 .cine-overlay{position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,14,30,.62) 0%,rgba(6,14,30,.34) 42%,rgba(6,14,30,.86) 100%)}
 .cine-grid-bg{position:absolute;inset:0;pointer-events:none;opacity:.5;background-image:linear-gradient(rgba(251,191,36,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(251,191,36,.05) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse 80% 70% at 50% 40%,#000 30%,transparent 75%)}
-.cine-titles{position:relative;z-index:2;flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:72px 24px 48px;animation:fadeUp 1.1s ease-out}
-@keyframes fadeUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+.cine-titles{position:relative;z-index:2;flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:72px 24px 48px}
 .cine-eyebrow{display:inline-flex;align-items:center;gap:8px;color:var(--gold-l);font-size:.82rem;font-weight:800;letter-spacing:.22em;text-transform:uppercase;margin-bottom:20px;padding:9px 20px;border:1px solid rgba(251,191,36,.4);border-radius:999px;background:rgba(11,25,48,.5);backdrop-filter:blur(8px)}
 .cine-eyebrow .dot{width:8px;height:8px;border-radius:50%;background:#3df08a;box-shadow:0 0 12px #3df08a;animation:blink 2s infinite}
 @keyframes blink{50%{opacity:.4}}
@@ -75,7 +73,7 @@ a{color:inherit}
 .step p{color:var(--muted);font-size:.98rem}
 
 /* services grid */
-.svc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px}
+.svc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:22px}
 .svc-card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:34px 30px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);transition:transform .25s,border-color .25s;color:#fff}
 .svc-card:hover{transform:translateY(-5px);border-color:rgba(251,191,36,.5)}
 .svc-icon{font-size:2rem;margin-bottom:14px;display:block}
@@ -83,7 +81,7 @@ a{color:inherit}
 .svc-card p{color:rgba(255,255,255,.72);font-size:.95rem}
 
 /* pricing */
-.price-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;margin-bottom:28px}
+.price-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:24px;margin-bottom:28px}
 .price-card{background:#fff;border-radius:24px;padding:44px 36px;text-align:center;box-shadow:0 10px 36px rgba(11,25,48,.08);position:relative}
 .price-card.hot{border:2px solid var(--gold);transform:scale(1.03)}
 .hot-tag{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,var(--gold-l),var(--gold));color:#0b1930;font-weight:800;font-size:.78rem;letter-spacing:.06em;padding:6px 18px;border-radius:999px;white-space:nowrap}
@@ -150,7 +148,7 @@ a{color:inherit}
 .contact-card{background:var(--navy);color:#fff;border-radius:20px;padding:32px 28px;text-align:center}
 .contact-card .ci{font-size:2rem;margin-bottom:10px;display:block}
 .contact-card h3{color:var(--gold-l);margin-bottom:8px}
-.contact-card a{color:#fff;font-weight:700;text-decoration:none;font-size:1.1rem}
+.contact-card a{color:#fff;font-weight:700;text-decoration:none;font-size:1.1rem;overflow-wrap:anywhere}
 .contact-card p{color:rgba(255,255,255,.65);font-size:.9rem}
 
 /* prose pages */
@@ -167,7 +165,7 @@ a{color:inherit}
 /* reveal */
 .reveal{opacity:0;transform:translateY(34px);transition:opacity .7s ease,transform .7s ease}
 .reveal.visible{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}.cine-bg{animation:none}}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}.cine-scroll{animation:none}}
 
 @media(max-width:900px){
   .cine-links{display:none;position:absolute;top:100%;left:0;right:0;background:rgba(8,20,38,.97);flex-direction:column;align-items:stretch;padding:12px 20px 20px;gap:2px}
@@ -180,4 +178,9 @@ a{color:inherit}
   .section{padding:68px 0}
   .prose{padding:32px 22px}
   .book-form{padding:32px 22px}
+}
+
+@media(max-width:560px){
+  .fee-table th,.fee-table td{padding:12px 10px}
+  .fee-table .amt{white-space:normal}
 }
