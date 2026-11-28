@@ -22,8 +22,8 @@
     <img src="/assets/logo-travel-notary.svg" alt="United Travel Notary" width="46" height="46">
     <span>United Travel <em>Notary</em></span>
   </a>
-  <button class="nav-toggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
-  <div class="cine-links">
+  <button type="button" class="nav-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span></span></button>
+  <div class="cine-links" id="site-nav">
     <a href="/services.html">Services</a>
     <a href="/pricing.html">Pricing</a>
     <a href="/about.html">About</a>
@@ -109,7 +109,7 @@
         <img src="/assets/logo-travel-notary.svg" alt="United Travel Notary" width="48" height="48">
         <span>United Travel <em>Notary</em></span>
       </a>
-      <p>Mobile notary public serving Los Angeles County. We travel to your home, office, hospital, or any location — by appointment, 7 days a week.</p>
+      <p>Mobile notary appointments at homes, offices, hospitals, and other locations in Los Angeles County, California. Available by appointment seven days a week.</p>
       <p>📞 <a href="tel:+14244506387">(424) 450-6387</a><br>✉️ <a href="mailto:unitedtravelnotary@gmail.com">unitedtravelnotary@gmail.com</a><br>📍 7120 Hayvenhurst Ave Ste 320, Van Nuys, CA 91406</p>
     </div>
     <div class="footer-col">
@@ -135,7 +135,15 @@
   </div>
 </footer>
 <script>
-(function(){var t=document.querySelector('.nav-toggle'),l=document.querySelector('.cine-links');if(t&&l)t.addEventListener('click',function(){l.classList.toggle('open')});})();
+(function(){
+  var toggle = document.querySelector('.nav-toggle');
+  var links = document.getElementById('site-nav');
+  if (!toggle || !links) return;
+  toggle.addEventListener('click', function(){
+    var expanded = links.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', String(expanded));
+  });
+})();
 </script>
 <style>
 .lang-dropdown{position:relative;z-index:60}
